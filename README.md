@@ -30,6 +30,7 @@ For easy drag-and-drop installation visit **[SubDropRSS Install Page](https://ia
 4. Press `Esc` or click `×` to close the overlay.
 
 ## Files in This Repository
-* **`README.md`** — Documentation and setup instructions.
-* **`subdroprss.js`** — Cleanly formatted, readable source code for editing or customizing.
 * **`bookmarklet.txt`** — Minified, URL-encoded one-liner ready to paste into a browser bookmark.
+* **`index.html`** — HTML file to serve SubDropRSS Install Page
+* **`README.md`** — Documentation and setup instructions.
+* **`subdroprss.js`** — Cleanly formatted, readable source code for editing or customising.
