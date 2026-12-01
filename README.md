@@ -25,7 +25,7 @@ SubDropRSS is a lightweight, zero-dependency browser bookmarklet that extracts a
 3. Click **Copy** next to your preferred RSS feed (`All Content`, `Long-Form Videos`, or `Shorts Only`) and paste it into your RSS reader.
 4. Press `Esc` or click `×` to close the overlay.
 
-## Files in This Gist
+## Files in This Repository
 * **`README.md`** — Documentation and setup instructions.
 * **`subdroprss.js`** — Cleanly formatted, readable source code for editing or customizing.
 * **`bookmarklet.txt`** — Minified, URL-encoded one-liner ready to paste into a browser bookmark.
