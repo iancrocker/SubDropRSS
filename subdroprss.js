@@ -20,8 +20,8 @@
     ? nameMatch[1].replace(/\\u0026/g, "&")
     : "Unknown Channel";
   const channelId = idMatch[1];
-  const baseId = channelId.slice(2);
-  const feedBase = "https://youtube.com?";
+  const baseId = channelId.slice(2);  
+  const feedBase = "https://" + "www.youtube.com" + "/feeds/videos.xml?";  
 
   const sections = [
     [
