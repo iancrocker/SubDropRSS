@@ -2,7 +2,7 @@
 
 **Drop the YouTube account, keep the subscriptions.**
 
-SubDropRSS is a lightweight, zero-dependency browser bookmarklet that extracts a YouTube creator's Channel Name, Channel ID, and filtered RSS feed URLs directly from any channel page or video watch page—making it effortless to follow creators in any RSS reader without logging into a Google account.
+SubDropRSS is a lightweight, zero-dependency browser bookmarklet which generates YouTube RSS feed URLs—including feeds for long-form videos only, shorts only. Run it on any YouTube channel page or video watch page to follow creators in your favourite RSS reader without a Google account.
 
 ## Features
 * **Works on Channel & Video Pages:** Extracts channel metadata whether you are browsing a creator's home tab (`/@Handle`) or watching a specific video (`/watch?v=...` or `/shorts/...`).
