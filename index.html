@@ -56,11 +56,17 @@
       border-radius: 8px;
       cursor: grab;
       box-shadow: 0 4px 12px rgba(62, 166, 255, 0.25);
-      transition: transform 0.1s ease;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .bookmarklet-btn:hover {
+      background: #65b8ff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(62, 166, 255, 0.35);
     }
     .bookmarklet-btn:active {
       cursor: grabbing;
-      transform: scale(0.98);
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 2px 8px rgba(62, 166, 255, 0.2);
     }
     .hint {
       display: block;
@@ -103,15 +109,14 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
-    .copy-btn:hover { background: #383838; }    
-    h2 {
-      font-size: 16px;
-      color: #3ea6ff;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin: 24px 0 10px;
+    .copy-btn:hover {
+      background: #383838;
+      border-color: #666;
+    }
+    .copy-btn:active {
+      transform: scale(0.97);
     }
     ol, ul {
       padding-left: 20px;
