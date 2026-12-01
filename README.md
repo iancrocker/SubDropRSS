@@ -1,4 +1,4 @@
-# SubDropRSS
+# ◈ SubDropRSS
 
 **Drop the YouTube account, keep the subscriptions.**
 
