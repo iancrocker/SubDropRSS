@@ -14,6 +14,10 @@ SubDropRSS is a lightweight, zero-dependency browser bookmarklet that extracts a
 * **Clean, Native UI:** Opens a dark-mode overlay with one-click **Copy** buttons and **Escape-key** dismissal. Built using Trusted Types / CSP-safe DOM methods.
 
 ## Installation
+
+For easy drag-and-drop installation visit **[SubDropRSS Install Page](https://iancrocker.github.io/SubDropRSS/)**.
+
+### Manual Setup
 1. Open [bookmarklet.txt](bookmarklet.txt) and copy the entire single-line `javascript:...` snippet.
 2. In your browser, create a new bookmark on your bookmarks bar (e.g., right-click the bookmarks bar → **Add page...** or **Add bookmark...**).
 3. Set the **Name** to `SubDropRSS`.
