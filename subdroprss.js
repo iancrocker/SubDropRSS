@@ -21,7 +21,7 @@
     : "Unknown Channel";
   const channelId = idMatch[1];
   const baseId = channelId.slice(2);  
-  const feedBase = "https://" + "www.youtube.com" + "/feeds/videos.xml?";  
+  const feedBase = "https://www.youtube.com/feeds/videos.xml?";  
 
   const sections = [
     [
