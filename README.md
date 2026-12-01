@@ -34,3 +34,7 @@ For easy drag-and-drop installation visit **[SubDropRSS Install Page](https://ia
 * **`index.html`** — HTML file to serve SubDropRSS Install Page
 * **`README.md`** — Documentation and setup instructions.
 * **`subdroprss.js`** — Cleanly formatted, readable source code for editing or customising.
+
+---
+
+Find SubDropRSS useful? Feel free to [buy me a coffee on Ko-fi](https://ko-fi.com/iancrocker).
