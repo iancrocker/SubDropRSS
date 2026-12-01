@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubDropRSS — YouTube RSS Bookmarklet</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #121212;
+      color: #f1f1f1;
+      display: flex;
+      justify-content: center;
+      padding: 48px 20px;
+      line-height: 1.6;
+    }
+    .card {
+      max-width: 580px;
+      width: 100%;
+      background: #181818;
+      border: 1px solid #2e2e2e;
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+    .tagline {
+      color: #aaa;
+      margin: 0 0 24px;
+      font-size: 16px;
+    }
+    .install-box {
+      background: #202020;
+      border: 1px dashed #444;
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .bookmarklet-btn {
+      display: inline-block;
+      background: #3ea6ff;
+      color: #000;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: grab;
+      box-shadow: 0 4px 12px rgba(62, 166, 255, 0.25);
+      transition: transform 0.1s ease;
+    }
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: scale(0.98);
+    }
+    .hint {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #999;
+    }
+    h2 {
+      font-size: 16px;
+      color: #3ea6ff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 24px 0 10px;
+    }
+    ol, ul {
+      padding-left: 20px;
+      margin: 0;
+      color: #ccc;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #2a2a2a;
+      font-size: 13px;
+      color: #888;
+      display: flex;
+      justify-content: space-between;
+    }
+    footer a {
+      color: #3ea6ff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>SubDropRSS</h1>
+    <p class="tagline">Drop the YouTube account, keep the subscriptions.</p>
+
+    <div class="install-box">
+      <a class="bookmarklet-btn" href="javascript:(async()%3D%3E%7Bconst%20html%3Dawait(await%20fetch(location.href)).text()%3Bconst%20idMatch%3Dhtml.match(%2F%22(%3F%3AexternalId%7CchannelId)%22%3A%22(UC%5B%5Cw-%5D%7B22%7D)%22%2F)%3Bif(!idMatch)%7Balert(%22Channel%20ID%20not%20found.%20Make%20sure%20you%20are%20on%20a%20channel%20or%20video%20page.%22)%3Breturn%7Dconst%20nameMatch%3Dhtml.match(%2F%22channelMetadataRenderer%22%3A%5C%7B%22title%22%3A%22(%5B%5E%22%5D%2B)%22%2F)%7C%7Chtml.match(%2F%22ownerChannelName%22%3A%22(%5B%5E%22%5D%2B)%22%2F)%7C%7Chtml.match(%2F%22author%22%3A%22(%5B%5E%22%5D%2B)%22%2F)%7C%7Chtml.match(%2F%3Cmeta%20property%3D%22og%3Atitle%22%20content%3D%22(%5B%5E%22%5D%2B)%22%2F)%3Bconst%20channelName%3DnameMatch%3FnameMatch%5B1%5D.replace(%2F%5C%5Cu0026%2Fg%2C%22%26%22)%3A%22Unknown%20Channel%22%3Bconst%20channelId%3DidMatch%5B1%5D%3Bconst%20baseId%3DchannelId.slice(2)%3Bconst%20feedBase%3D%22https%3A%2F%://youtube.com%2Ffeeds%2Fvideos.xml%3F%22%3Bconst%20sections%3D%5B%5B%22Channel%22%2C%5B%5B%22Channel%20Name%22%2CchannelName%5D%2C%5B%22Channel%20ID%22%2CchannelId%5D%5D%5D%2C%5B%22RSS%20Feeds%22%2C%5B%5B%22All%20Content%20(UC)%22%2C%60%24%7BfeedBase%7Dchannel_id%3D%24%7BchannelId%7D%60%5D%2C%5B%22Long-Form%20Videos%20(UULF)%22%2C%60%24%7BfeedBase%7Dplaylist_id%3DUULF%24%7BbaseId%7D%60%5D%2C%5B%22Shorts%20Only%20(UUSH)%22%2C%60%24%7BfeedBase%7Dplaylist_id%3DUUSH%24%7BbaseId%7D%60%5D%5D%5D%5D%3Bdocument.getElementById(%22yt-rss-box%22)%3F.remove()%3Bconst%20box%3Ddocument.createElement(%22div%22)%3Bbox.id%3D%22yt-rss-box%22%3BObject.assign(box.style%2C%7Bposition%3A%22fixed%22%2Ctop%3A%2220px%22%2Cright%3A%2220px%22%2CzIndex%3A%2299999%22%2Cbackground%3A%22%23181818%22%2Ccolor%3A%22%23fff%22%2Cpadding%3A%2216px%22%2CborderRadius%3A%2212px%22%2Cborder%3A%221px%20solid%20%23333%22%2CboxShadow%3A%220%208px%2024px%20rgba(0%2C0%2C0%2C0.6)%22%2CfontFamily%3A%22system-ui%2Csans-serif%22%2Cwidth%3A%22450px%22%2CfontSize%3A%2213px%22%7D)%3Bconst%20cleanup%3D()%3D%3E%7Bbox.remove()%3Bdocument.removeEventListener(%22keydown%22%2ConKey)%7D%3Bconst%20onKey%3De%3D%3E%7Bif(e.key%3D%3D%3D%22Escape%22)cleanup()%7D%3Bdocument.addEventListener(%22keydown%22%2ConKey)%3Bconst%20hdr%3Ddocument.createElement(%22div%22)%3BObject.assign(hdr.style%2C%7Bdisplay%3A%22flex%22%2CjustifyContent%3A%22space-between%22%2CalignItems%3A%22center%22%2CmarginBottom%3A%2212px%22%7D)%3Bconst%20title%3Ddocument.createElement(%22strong%22)%3Btitle.textContent%3D%22SubDropRSS%22%3Btitle.style.fontSize%3D%2215px%22%3Bconst%20close%3Ddocument.createElement(%22button%22)%3Bclose.textContent%3D%22%C3%97%22%3BObject.assign(close.style%2C%7Bbackground%3A%22none%22%2Cborder%3A%22none%22%2Ccolor%3A%22%23aaa%22%2CfontSize%3A%2220px%22%2Ccursor%3A%22pointer%22%7D)%3Bclose.onclick%3Dcleanup%3Bhdr.append(title%2Cclose)%3Bbox.append(hdr)%3Bsections.forEach((%5BsecTitle%2Citems%5D%2Cidx)%3D%3E%7Bconst%20secHdr%3Ddocument.createElement(%22div%22)%3BsecHdr.textContent%3DsecTitle%3BObject.assign(secHdr.style%2C%7BfontSize%3A%2212px%22%2CfontWeight%3A%22700%22%2Ccolor%3A%22%233ea6ff%22%2CtextTransform%3A%22uppercase%22%2CletterSpacing%3A%220.5px%22%2CmarginTop%3Aidx%3F%2214px%22%3A%224px%22%2CmarginBottom%3A%228px%22%2CpaddingBottom%3A%224px%22%2CborderBottom%3A%221px%20solid%20%232e2e2e%22%7D)%3Bbox.append(secHdr)%3Bitems.forEach((%5Blabel%2Cval%5D)%3D%3E%7Bconst%20wrap%3Ddocument.createElement(%22div%22)%3Bwrap.style.marginBottom%3D%2210px%22%3Bconst%20l%3Ddocument.createElement(%22div%22)%3Bl.textContent%3Dlabel%3BObject.assign(l.style%2C%7Bcolor%3A%22%23aaa%22%2CfontSize%3A%2211px%22%2CmarginBottom%3A%224px%22%7D)%3Bconst%20row%3Ddocument.createElement(%22div%22)%3BObject.assign(row.style%2C%7Bdisplay%3A%22flex%22%2Cgap%3A%226px%22%7D)%3Bconst%20inp%3Ddocument.createElement(%22input%22)%3Binp.readOnly%3Dtrue%3Binp.value%3Dval%3BObject.assign(inp.style%2C%7Bflex%3A%221%22%2Cbackground%3A%22%23262626%22%2Ccolor%3A%22%23fff%22%2Cborder%3A%221px%20solid%20%23444%22%2CborderRadius%3A%226px%22%2Cpadding%3A%226px%208px%22%2CfontSize%3A%2212px%22%7D)%3Bconst%20btn%3Ddocument.createElement(%22button%22)%3Bbtn.textContent%3D%22Copy%22%3BObject.assign(btn.style%2C%7Bbackground%3A%22%233ea6ff%22%2Ccolor%3A%22%23000%22%2Cborder%3A%22none%22%2CborderRadius%3A%226px%22%2Cpadding%3A%226px%2012px%22%2CfontWeight%3A%22600%22%2Ccursor%3A%22pointer%22%7D)%3Bbtn.onclick%3D()%3D%3E%7Bnavigator.clipboard.writeText(val)%3Bbtn.textContent%3D%22Copied!%22%3BsetTimeout(()%3D%3Ebtn.textContent%3D%22Copy%22%2C1500)%7D%3Brow.append(inp%2Cbtn)%3Bwrap.append(l%2Crow)%3Bbox.append(wrap)%7D)%7D)%3Bdocument.body.append(box)%7D)()%3B">SubDropRSS</a>
+      <span class="hint">Drag this button up to your browser's bookmarks bar</span>
+    </div>
+
+    <h2>How to Use</h2>
+    <ol>
+      <li>Show your browser's bookmarks bar (<code>Cmd + Shift + B</code> on Mac, <code>Ctrl + Shift + B</code> on Windows).</li>
+      <li>Drag the blue <strong>SubDropRSS</strong> button above onto your bookmarks bar.</li>
+      <li>Open any YouTube channel page or individual video page and click <strong>SubDropRSS</strong>.</li>
+      <li>Copy your preferred RSS feed (All Content, Long-Form Videos, or Shorts Only) into your RSS reader.</li>
+    </ol>
+
+    <footer>
+      <span>Zero tracking · No YouTube account required</span>
+      <a href="https://github.com">View Source on GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>
